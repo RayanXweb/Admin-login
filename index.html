@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADMIN SLOT</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0b0014;
+background-image:
+radial-gradient(circle at 20% 20%, #ff00ff22, transparent 40%),
+radial-gradient(circle at 80% 80%, #00ffff22, transparent 40%);
+color:white;
+}
+
+.container{
+width:320px;
+background:#140024;
+padding:25px;
+border-radius:15px;
+box-shadow:0 0 25px #ff00ff;
+text-align:center;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{box-shadow:0 0 15px #ff00ff;}
+to{box-shadow:0 0 35px #00ffff;}
+}
+
+h2{
+margin-bottom:15px;
+text-shadow:0 0 10px #ff00ff;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:none;
+border-radius:8px;
+background:#24003f;
+color:white;
+outline:none;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+background:linear-gradient(45deg,#ff00ff,#00ffff);
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px #ff00ff;
+}
+
+.loading{
+display:none;
+}
+
+.spinner{
+width:55px;
+height:55px;
+border:6px solid #333;
+border-top:6px solid #ff00ff;
+border-radius:50%;
+animation:spin 1s linear infinite;
+margin:20px auto;
+}
+
+@keyframes spin{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="loginBox">
+<h2>🎰 ADMIN SLOT</h2>
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">LOGIN</button>
+</div>
+
+<div id="loadingBox" class="loading">
+<h2>Memuat Sistem...</h2>
+<div class="spinner"></div>
+<p>Mohon tunggu...</p>
+</div>
+
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+
+// CONFIG FIREBASE
+const firebaseConfig = {
+apiKey: "AIzaSyBN7BsBfg-xuXnS58i_ybc2K7Rm6Y4Mir4",
+authDomain: "admin-login-36e6d.firebaseapp.com",
+projectId: "admin-login-36e6d",
+appId: "1:253670121018:web:55630c00f700b34eb89f03"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+function login(){
+const email = document.getElementById("email").value;
+const password = document.getElementById("password").value;
+
+auth.signInWithEmailAndPassword(email,password)
+.then(()=>{
+startHiddenCountdown();
+})
+.catch(e=>alert(e.message));
+}
+
+function startHiddenCountdown(){
+
+document.getElementById("loginBox").style.display="none";
+document.getElementById("loadingBox").style.display="block";
+
+let duration = 10 * 60; // 10 menit
+
+let timer = setInterval(function(){
+
+duration--;
+
+if(duration <= 0){
+clearInterval(timer);
+
+// REDIRECT SETELAH 10 MENIT
+window.location.href = "dashboard.html";
+}
+
+},1000);
+
+}
+
+</script>
+
+</body>
+</html>
